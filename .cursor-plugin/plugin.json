@@ -1,6 +1,6 @@
 {
   "name": "aigine-redact",
-  "version": "2.5.25",
+  "version": "2.5.26",
   "description": "Mask personal data (GDPR, incl. Art. 9 special categories) and confidential information (trade secrets, procurement tenders, FOIA exemptions, Swedish OSL) in PDF, Word, PowerPoint and image files before they are shared, released or sent to an AI model. Runs on Aigine's own non-generative encoder AI (98.30% precision, 93.17% recall) in the EU with zero retention and returns a flattened PDF with irreversible masks. Optional human review in a web GUI. Remote MCP server, no API key needed for the free tier.",
   "author": {
     "name": "Aigine AB"

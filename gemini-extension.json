@@ -1,6 +1,6 @@
 {
   "name": "aigine-redact",
-  "version": "2.5.25",
+  "version": "2.5.26",
   "description": "Mask personal data (GDPR) and confidential information (trade secrets, OSL/FOIA) in PDF, Word, PowerPoint and images with Aigine's own Nordic encoder AI. 98.3% precision, 93.2% recall, EU, zero retention.",
   "mcpServers": {
     "aigine-redact": {
