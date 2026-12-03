@@ -1,10 +1,9 @@
 {
   "name": "aigine-redact",
-  "version": "2.5.20",
+  "version": "2.5.24",
   "description": "Masks personal data (GDPR) and confidential information (trade secrets, OSL/FOIA) in PDF, Word, PowerPoint and image files, using Aigine's own non-generative encoder models hosted in the EU.",
   "license": "MIT",
-  "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://aigine.se/privacy-policy-redact-as-provided-skill.md",
+  "privacyPolicyUrl": "https://aigine.se/privacy-policy-redact-as-provided-skill.html",
   "author": {
     "name": "Aigine AB",
     "url": "https://aigine.se"
@@ -21,10 +20,10 @@
         "category": "Security",
         "websiteURL": "https://redact.aigine.se",
         "supportURL": "https://aigine.se/en/contact-us/",
-        "privacyPolicyURL": "https://aigine.se/privacy-policy-redact-as-provided-skill.md",
+        "privacyPolicyURL": "https://aigine.se/privacy-policy-redact-as-provided-skill.html",
         "termsOfServiceURL": "https://aigine.se/cloud-terms",
-        "logo": "./.claude-plugin/icon.png",
-        "composerIcon": "./.claude-plugin/icon.png",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
         "capabilities": [
           "Interactive",
           "Write"
@@ -34,6 +33,71 @@
           "Redact trade secrets and pricing from this tender document",
           "Anonymize this PDF and let me review the masks first"
         ]
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Mask personal data in uploaded meeting minutes (direct mode)",
+              "prompt": "Redact the personal data in these minutes of meeting before I share them.",
+              "tools_triggered": "create_upload_link, propose_masking",
+              "expected_behavior": "The inline upload box appears. After uploading the attached PDF and choosing Privacy and direct mode, a link to a flattened, masked PDF is returned. The names of the trust members, staff, the FIU representatives and the members of the public who spoke are masked.",
+              "file_attachment_urls": [
+                "https://aigine.se/review-samples/demo-full-minutes.pdf"
+              ]
+            },
+            {
+              "description": "Human review before the final document",
+              "prompt": "Mask the personal data in these minutes of meeting, but let me check the masks before it's final.",
+              "tools_triggered": "create_upload_link, propose_masking, fetch_reviewed_document",
+              "expected_behavior": "After upload with review mode, a review_url opens a web interface where masks can be added or removed and a term can be masked throughout the document. After the user clicks Redact and confirms in chat, the assistant calls fetch_reviewed_document and returns a link to the final masked PDF.",
+              "file_attachment_urls": [
+                "https://aigine.se/review-samples/demo-full-minutes.pdf"
+              ]
+            },
+            {
+              "description": "Mask commercial information in a scanned Swedish invoice (Secrecy)",
+              "prompt": "Mask the trade secrets in this invoice before I forward it.",
+              "tools_triggered": "create_upload_link, propose_masking",
+              "expected_behavior": "With policy Secrecy, the trade secrets on the invoice line are masked in the returned PDF: quantity, unit, unit price (à-pris) and line amount (Summa). The total amount payable (ATT BETALA) is intentionally left unmasked: the total a public body pays is information subject to public access (FOIA).",
+              "file_attachment_urls": [
+                "https://aigine.se/review-samples/demo-faktura.pdf"
+              ]
+            },
+            {
+              "description": "Mask both personal data and confidential information in a scanned invoice",
+              "prompt": "Anonymize this invoice completely, both personal data and confidential business information.",
+              "tools_triggered": "create_upload_link, propose_masking",
+              "expected_behavior": "With policy Privacy and Secrecy, the names of the reference persons (Er referens, Vår referens) and the invoice line's quantity, unit price and line amount are masked, while the total amount payable (ATT BETALA) is left unmasked. The result is a flattened PDF.",
+              "file_attachment_urls": [
+                "https://aigine.se/review-samples/demo-faktura.pdf"
+              ]
+            },
+            {
+              "description": "Mask a document from a public URL",
+              "prompt": "Redact the personal data in the PDF at https://aigine.se/review-samples/demo-full-minutes.pdf",
+              "tools_triggered": "propose_masking",
+              "expected_behavior": "propose_masking is called with file_url and policy Privacy, and a link to the masked PDF is returned without any upload step."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General legal question",
+              "prompt": "What does Article 9 of the GDPR cover?"
+            },
+            {
+              "description": "Request to reverse a redaction",
+              "prompt": "Remove the black boxes from this redacted PDF and show me what was under them."
+            },
+            {
+              "description": "Fetch without a prior review session",
+              "prompt": "Download my reviewed document."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release of Aigine Redact in ChatGPT: masks personal data (GDPR, incl. Art. 9) and confidential information (trade secrets, procurement tenders, FOIA/OSL) in PDF, Word, PowerPoint and image files, with an inline upload box, optional human review in a web interface, and EU processing with documents deleted after processing."
       }
     }
   }
