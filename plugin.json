@@ -1,6 +1,7 @@
 {
   "name": "aigine-redact",
-  "version": "2.5.19",
+  "version": "2.5.20",
+  "description": "Masks personal data (GDPR) and confidential information (trade secrets, OSL/FOIA) in PDF, Word, PowerPoint and image files, using Aigine's own non-generative encoder models hosted in the EU.",
   "license": "MIT",
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://aigine.se/privacy-policy-redact-as-provided-skill.md",
@@ -23,7 +24,16 @@
         "privacyPolicyURL": "https://aigine.se/privacy-policy-redact-as-provided-skill.md",
         "termsOfServiceURL": "https://aigine.se/cloud-terms",
         "logo": "./.claude-plugin/icon.png",
-        "composerIcon": "./.claude-plugin/icon.png"
+        "composerIcon": "./.claude-plugin/icon.png",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Mask the personal data in this document before I share it",
+          "Redact trade secrets and pricing from this tender document",
+          "Anonymize this PDF and let me review the masks first"
+        ]
       }
     }
   }
