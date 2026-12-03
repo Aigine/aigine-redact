@@ -1,15 +1,17 @@
 # Aigine Redact Plugin (Claude, Cursor, Google Antigravity & Autonomous Agents)
 
-Sanitize and mask personal data (**GDPR**) and confidential information (**trade secrets & statutory secrecy / OSL 2009:400**) in documents (PDF, Word `.docx`, PowerPoint `.pptx`, and images up to 50 MB) using specialized descriptive encoder AI in the EU — **with zero installation, no API keys required, and strict zero retention**.
+Sanitize and mask personal data (**GDPR**) and confidential information (**trade secrets & statutory secrecy / OSL 2009:400**) in documents (PDF, Word `.docx`, PowerPoint `.pptx`, and images up to 50 MB) using specialized descriptive encoder AI in the EU — **with zero installation, no API keys required, and zero retention**.
 
-- **Verified Benchmark vs. Human-Annotated Ground Truth (GDPR + OSL):**
+- **Measured on a held-out set of real documents annotated by lawyers and subject-matter experts (GDPR + OSL):**
   - **Precision:** `98.30%`
   - **Recall:** `93.17%`
   - **F1-Score:** `95.67%`
-- **GPU Performance:** `10.8s` median latency (P50) · `85.2%` of documents completed in `≤ 30s` · `~0.89s/page` on 100+ page statutes
+- **Own Nordic foundation models:** non-generative encoder AI trained from scratch on anonymised data – all personal data (direct and indirect), numbers and dates removed before training
+- **Context-aware:** catches indirect personal data (a job title, employer or date that identifies someone in combination), not just names and ID numbers
+- **Proven in production** in the Swedish public sector · on-premises deployment possible on CPU only
 - **Remote MCP Endpoint (Streamable HTTP):** `https://redact.aigine.se/mcp`
 - **Skill Discovery URL:** `https://redact.aigine.se/SKILL.md`
-- **Privacy Policy & Cloud Terms:** `https://aigine.se/cloud-terms`
+- **Privacy Policy:** `https://aigine.se/privacy-policy-redact-as-provided-skill.html` · **Cloud Terms:** `https://aigine.se/cloud-terms`
 
 ---
 

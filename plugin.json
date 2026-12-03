@@ -1,6 +1,6 @@
 {
   "name": "aigine-redact",
-  "version": "2.5.24",
+  "version": "2.5.25",
   "description": "Masks personal data (GDPR) and confidential information (trade secrets, OSL/FOIA) in PDF, Word, PowerPoint and image files, using Aigine's own non-generative encoder models hosted in the EU.",
   "license": "MIT",
   "privacyPolicyUrl": "https://aigine.se/privacy-policy-redact-as-provided-skill.html",

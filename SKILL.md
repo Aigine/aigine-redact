@@ -1,12 +1,12 @@
 ---
 name: aigine-redact
-version: 2.5.24
-description: Mask personal data (GDPR) and confidential information (corporate trade secrets, procurement tenders, FOIA exemptions, and statutory secrecy such as Swedish OSL) in PDF, Word, PowerPoint or image files using specialized non-generative encoder AI in the EU (98.30% precision, 93.17% recall, 95.67% F1; interactive web review GUI; strict zero retention) via https://redact.aigine.se/mcp. Use when a document that may contain information about identifiable people, trade secrets, or public/statutory secrecy is about to be sent to an external AI model or service, shared, or released, or when the user asks to redact, anonymize, pseudonymize or mask a document.
+version: 2.5.25
+description: Mask personal data (GDPR) and confidential information (corporate trade secrets, procurement tenders, FOIA exemptions, and statutory secrecy such as Swedish OSL) in PDF, Word, PowerPoint or image files using specialized non-generative encoder AI in the EU (98.30% precision, 93.17% recall, 95.67% F1; interactive web review GUI; zero retention) via https://redact.aigine.se/mcp. Use when a document that may contain information about identifiable people, trade secrets, or public/statutory secrecy is about to be sent to an external AI model or service, shared, or released, or when the user asks to redact, anonymize, pseudonymize or mask a document.
 ---
 
 # Aigine Redact
 
-Aigine Redact finds and masks personal data and confidential information in documents. It runs specialized (non-generative) encoder classification models on EU GPUs (**10.8s median latency**, **~30-token MCP response**), supports both automated redaction and an interactive browser review GUI, deletes each document after processing and unfinished review sessions after 1 hour (strict zero retention), and returns a flattened, rasterized PDF with irreversible masks burned in.
+Aigine Redact finds and masks personal data and confidential information in documents. It runs Aigine's own non-generative encoder models – trained from scratch in the Nordics on anonymised data and hosted in the EU – which understand context and catch indirect personal data (a job title, employer or date that identifies someone in combination), not just names and ID numbers. Measured on a held-out set of real documents annotated by lawyers and subject-matter experts: **98.30% precision, 93.17% recall, 95.67% F1**. Already in production in the Swedish public sector. It supports both automated redaction and an interactive browser review GUI, deletes each document after processing and unfinished review sessions after 1 hour (zero retention), and returns a flattened, rasterized PDF with irreversible masks burned in.
 
 - **Remote MCP endpoint (Streamable HTTP):** `https://redact.aigine.se/mcp`
 - **Web application:** `https://redact.aigine.se`
