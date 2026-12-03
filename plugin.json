@@ -1,13 +1,30 @@
 {
   "name": "aigine-redact",
-  "version": "2.5.18",
+  "version": "2.5.19",
   "license": "MIT",
   "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://aigine.se/cloud-terms",
+  "privacyPolicyUrl": "https://aigine.se/privacy-policy-redact-as-provided-skill.md",
   "author": {
     "name": "Aigine AB",
     "url": "https://aigine.se"
   },
   "homepage": "https://redact.aigine.se",
-  "repository": "https://github.com/Aigine/aigine-redact"
+  "repository": "https://github.com/Aigine/aigine-redact",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Aigine Redact",
+        "shortDescription": "Mask personal data & secrets",
+        "longDescription": "Aigine Redact detects and masks personal data (GDPR, including Art. 9 special categories) and confidential information (trade secrets, procurement tenders, FOIA exemptions, Swedish OSL) in PDF, Word, PowerPoint and image files. It uses Aigine's own non-generative encoder models, hosted in the EU. Optional human review in a web interface before the masked PDF is produced. Documents are deleted after processing.",
+        "developerName": "Aigine AB",
+        "category": "Security",
+        "websiteURL": "https://redact.aigine.se",
+        "supportURL": "https://aigine.se/en/contact-us/",
+        "privacyPolicyURL": "https://aigine.se/privacy-policy-redact-as-provided-skill.md",
+        "termsOfServiceURL": "https://aigine.se/cloud-terms",
+        "logo": "./.claude-plugin/icon.png",
+        "composerIcon": "./.claude-plugin/icon.png"
+      }
+    }
+  }
 }
